@@ -301,15 +301,18 @@ jobs:
           cat > release-notes.md <<'EOF'
           ## LZX Connect ${{ needs.meta.outputs.version }}
 
-          A firmware update fix for Chromagnon, steadier program library installs on Windows, macOS update progress, and Scrolls firmware updates.
+          A new way to keep LZX modules current: firmware updates through the System Host. Plus clearer development builds and a Videomancer / Chromagnon update-drive fix.
 
-          ### New in 1.3.16
-          - **Chromagnon firmware matched to the hardware** — Connect reads which hardware revision a Chromagnon is built on, offers and lists only firmware built for it, and will not install a file built for another revision.
+          ### New in 1.3.17
+          - **Module updates through the System Host** — With a System Host connected, Connect lists the LZX module on each of its USB control ports with its running, recommended and latest firmware. Update one module, or all of them in a safe order. Updates download in advance, so a slow connection does not stall the install.
+          - **System Host firmware** — The System Host card can update the Host's own firmware, after one confirmation.
+          - **Signed firmware packages** — Connect checks the signature of every module firmware package and will not install one that does not verify.
+          - **Developer mode** — A Settings switch, off by default, for installing packages signed with your own development key.
 
-          ### Fixed in 1.3.16
-          - **Program library installs on Windows** — An install could stop part-way with "Serial I/O error ... (os error 121)" when the device was busy for a moment between two files. Connect now waits out the pause and retries.
-          - **macOS update progress** — The progress bar now follows the data reaching the update drive, as on Linux. Before, it could sit at 80% for minutes, which looked like a freeze.
-          - **Scrolls firmware updates** — A Scrolls 1.0.3 file with a zero flash address is now written to the right place instead of failing with "Last page ... is not writeable".
+          ### Fixed in 1.3.17
+          - **Videomancer and Chromagnon update drives** — The update prompt now counts only their own drives, so another kind of update drive plugged in at the same time no longer reads as "multiple drives".
+          - **Development builds** — A device running a development build reads "Dev build" and is not offered the release of the same version.
+          - Small visual refinements.
 
           ### Requires Videomancer firmware
           Program library installs need **Videomancer 1.0.1** or later. The automatic Upload Program resend from 1.3.13 needs **1.0.2-rc.3** or later.
@@ -318,6 +321,7 @@ jobs:
           - Videomancer, Chromagnon (UF2)
           - Scrolls, Diver, Escher Sketch (STM32 DFU)
           - TBC2 Mk2, Memory Palace (USB mass storage)
+          - System Host, and LZX modules on its USB control ports
 
           ### Artifacts
           - Windows: MSI + NSIS setup
