@@ -301,12 +301,10 @@ jobs:
           cat > release-notes.md <<'EOF'
           ## LZX Connect ${{ needs.meta.outputs.version }}
 
-          The window stays responsive while Connect checks for devices.
+          Corrects garbled text on the Firmware page.
 
-          ### Fixed in 1.3.19
-          - **Slow scrolling on macOS** — Connect looks for connected devices every two seconds, and that check ran on the same thread that handles scrolling and clicks. It now runs in the background, so a slow check no longer holds up the window. If scrolling is still slow on your Mac after this update, please let us know.
-          - **Fewer disk checks on macOS** — Connect looks up each mounted drive when it appears and about every 30 seconds after that, instead of on every check.
-          - Settings export and import, VMPROG uploads, USB Storage mode and local firmware file checks also run in the background.
+          ### Fixed in 1.3.20
+          - **Garbled characters on the Firmware page** — "Writing firmware to device…" and "Waiting for a Videomancer or Chromagnon…" ended in stray symbols. Only the text was wrong; firmware updates were not affected.
 
           ### Requires Videomancer firmware
           Program library installs need **Videomancer 1.0.1** or later; **1.0.2** is the current release. The automatic Upload Program resend from 1.3.13 needs **1.0.2-rc.3** or later.
