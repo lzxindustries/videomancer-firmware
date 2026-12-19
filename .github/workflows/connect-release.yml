@@ -96,8 +96,9 @@ jobs:
           git config --local http.extraHeader "Authorization: Bearer ${FORGEJO_TOKEN}"
           git checkout "tags/${MONOREPO_TAG}"
           git sparse-checkout init --no-cone
-          git sparse-checkout set software/desktop/connect platform config pyproject.toml software/web/storefront/app/data/generated
+          git sparse-checkout set software/desktop/connect platform config pyproject.toml software/web/storefront/app/data/generated marketing/brand/components.css marketing/brand/palette.json marketing/brand/logo/lzx_primary
           test -f software/desktop/connect/package.json
+          test -f marketing/brand/components.css
           test -f pyproject.toml
           test -f config/domains/connect-dfu-products.yaml
 
