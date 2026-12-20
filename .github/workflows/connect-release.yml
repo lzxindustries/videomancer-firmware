@@ -306,6 +306,7 @@ jobs:
 
           ### Changed since 1.4.0-rc.1
           - **Get the LZX program library.** The Library downloads the LZX program library and the community programs again, as 1.3.20 did: from LZX's release page, checked against the published checksum. rc.1 said it had no release key and fetched nothing.
+          - **No update error.** About no longer shows "Could not reach the update server (status 404 Not Found)". This version cannot check its own updates, and About now says so instead of trying.
 
           ### New in 1.4.0
           - **Devices.** Every connected unit is listed with what it is, its firmware and what it is doing. The Videomancer's page shows the program it is running.
