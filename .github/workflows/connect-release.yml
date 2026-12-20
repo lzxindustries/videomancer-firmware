@@ -302,38 +302,27 @@ jobs:
           cat > release-notes.md <<'EOF'
           ## LZX Connect ${{ needs.meta.outputs.version }}
 
-          A new LZX Connect: one window for every LZX device, a program library on this computer, and a manager for the
-          Videomancer's SD card. This is a test release on the beta channel.
+          A new LZX Connect: one window for every LZX device, a program library on this computer, and a manager for the Videomancer's SD card. This is a test release on the beta channel.
+
+          ### Changed since 1.4.0-rc.1
+          - **Get the LZX program library.** The Library downloads the LZX program library and the community programs again, as 1.3.20 did: from LZX's release page, checked against the published checksum. rc.1 said it had no release key and fetched nothing.
 
           ### New in 1.4.0
-          - **Devices.** Every connected unit is listed with what it is, its firmware and what it is doing. The Videomancer's
-            page shows the program it is running.
-          - **Program library.** Add folders of programs on this computer. Search, read each program's details and
-            signature, try a program on the unit without writing it to the card, and keep every version you have had:
-            choose one, roll back, compare.
+          - **Devices.** Every connected unit is listed with what it is, its firmware and what it is doing. The Videomancer's page shows the program it is running.
+          - **Program library.** Get the LZX program library and the community programs, or add folders of programs on this computer. Search, read each program's details and signature, try a program on the unit without writing it to the card, and keep every version you have had: choose one, roll back, compare.
           - **Collections.** Save a set of programs as a collection and put it on a card as a folder.
-          - **Card manager.** Read the Videomancer's SD card over USB or in a card reader, plan changes (add, remove,
-            rename, move, folders), review them, then write them. A write that is interrupted is finished or undone the
-            next time the card is read. Back up a card to this computer, restore from a backup, and check a card. A file
-            whose name the unit cannot take over USB (a space, for one) goes to the card with `_` in its place.
-          - **USB Storage mode.** Leaving it now lets Windows go of the card first, so the Videomancer always gets its card
-            back, and the next time the card is shown Windows shows what is on it now. LZX Connect can also take a unit out
-            of USB Storage mode that an earlier run left there.
-          - **System Host and modules.** Update the Host and the modules behind it, read and set a module's controls, its
-            presets, its MIDI map, and save or apply a snapshot of the whole case.
+          - **Card manager.** Read the Videomancer's SD card over USB or in a card reader, plan changes (add, remove, rename, move, folders), review them, then write them. A write that is interrupted is finished or undone the next time the card is read. Back up a card to this computer, restore from a backup, and check a card. A file whose name the unit cannot take over USB (a space, for one) goes to the card with `_` in its place.
+          - **USB Storage mode.** Leaving it now lets Windows go of the card first, so the Videomancer always gets its card back, and the next time the card is shown Windows shows what is on it now. LZX Connect can also take a unit out of USB Storage mode that an earlier run left there.
+          - **System Host and modules.** Update the Host and the modules behind it, read and set a module's controls, its presets, its MIDI map, and save or apply a snapshot of the whole case.
           - **Activity and Support.** Every job is listed with its steps. Save a diagnostics file to send to us.
 
           ### Requires Videomancer firmware
-          Program library installs need **Videomancer 1.0.1** or later. The running program's version, signature and
-          source on the device page need the next firmware after 1.0.2; with 1.0.2 the page shows the program's name.
+          Program library installs need **Videomancer 1.0.1** or later. The running program's version, signature and source on the device page need the next firmware after 1.0.2; with 1.0.2 the page shows the program's name.
 
           ### Known gaps
-          - Tested on Windows with a Videomancer and its card. The System Host and modules were tested only against
-            stand-ins, not a real Host. Nothing that writes to a device has been tested on macOS or Linux.
-          - Reading a whole card over the Videomancer's USB connection is slow (over 25 minutes for a card with
-            about 100 programs). In USB Storage mode it takes under two minutes.
-          - The online catalogue of signed programs and firmware is not switched on in this release. The library reads
-            folders on this computer.
+          - Tested on Windows with a Videomancer and its card. The System Host and modules were tested only against stand-ins, not a real Host. Nothing that writes to a device has been tested on macOS or Linux.
+          - Reading a whole card over the Videomancer's USB connection is slow (over 25 minutes for a card with about 100 programs). In USB Storage mode it takes under two minutes.
+          - The online catalogue of signed programs and firmware is not switched on in this release. Programs from LZX are checked against their published checksum, not a signature.
           - Windows installers are not code-signed.
           - This version does not offer its own updates yet. Download new versions from lzxindustries.net; About says so.
 
