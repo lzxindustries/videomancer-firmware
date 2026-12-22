@@ -302,11 +302,7 @@ jobs:
           cat > release-notes.md <<'EOF'
           ## LZX Connect ${{ needs.meta.outputs.version }}
 
-          A new LZX Connect: one window for every LZX device, a program library on this computer, and a manager for the Videomancer's SD card. This is a test release on the beta channel.
-
-          ### Changed since 1.4.0-rc.1
-          - **Get the LZX program library.** The Library downloads the LZX program library and the community programs again, as 1.3.20 did: from LZX's release page, checked against the published checksum. rc.1 said it had no release key and fetched nothing.
-          - **No update error.** About no longer shows "Could not reach the update server (status 404 Not Found)". This version cannot check its own updates, and About now says so instead of trying.
+          A new LZX Connect: one window for every LZX device, a program library on this computer, and a manager for the Videomancer's SD card.
 
           ### New in 1.4.0
           - **Devices.** Every connected unit is listed with what it is, its firmware and what it is doing. The Videomancer's page shows the program it is running.
@@ -315,10 +311,11 @@ jobs:
           - **Card manager.** Read the Videomancer's SD card over USB or in a card reader, plan changes (add, remove, rename, move, folders), review them, then write them. A write that is interrupted is finished or undone the next time the card is read. Back up a card to this computer, restore from a backup, and check a card. A file whose name the unit cannot take over USB (a space, for one) goes to the card with `_` in its place.
           - **USB Storage mode.** Leaving it now lets Windows go of the card first, so the Videomancer always gets its card back, and the next time the card is shown Windows shows what is on it now. LZX Connect can also take a unit out of USB Storage mode that an earlier run left there.
           - **System Host and modules.** Update the Host and the modules behind it, read and set a module's controls, its presets, its MIDI map, and save or apply a snapshot of the whole case.
+          - **Long installs.** LZX Connect keeps the computer awake while it writes to a device, so a library install is not cut off when the computer would go to sleep. If an install does stop, the bar at the bottom of the window says so until you have looked at it, and installing again skips the files already on the card. A laptop still sleeps when its lid is closed.
           - **Activity and Support.** Every job is listed with its steps. Save a diagnostics file to send to us.
 
           ### Requires Videomancer firmware
-          Program library installs need **Videomancer 1.0.1** or later. The running program's version, signature and source on the device page need the next firmware after 1.0.2; with 1.0.2 the page shows the program's name.
+          Program library installs need **Videomancer 1.0.1** or later. We recommend **1.0.4**: from 1.0.3 a large card no longer stops the unit starting with "Req Timeout 0x0000001E". The running program's version, signature and source on the device page need a firmware newer than 1.0.4; until then the page shows the program's name.
 
           ### Known gaps
           - Tested on Windows with a Videomancer and its card. The System Host and modules were tested only against stand-ins, not a real Host. Nothing that writes to a device has been tested on macOS or Linux.
