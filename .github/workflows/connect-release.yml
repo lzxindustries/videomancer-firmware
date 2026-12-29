@@ -303,20 +303,16 @@ jobs:
           cat > release-notes.md <<'EOF'
           ## LZX Connect ${{ needs.meta.outputs.version }}
 
-          Text in LZX Connect is easier to read, and more of it fits in the window. Everything else works as in 1.4.0.
+          On Windows, LZX Connect now recognizes a System Host or an LZX module that is plugged straight into the computer. Everything else works as in 1.4.1.
 
-          ### New in 1.4.1
-          - **Text.** The typeface has a new version made for screens: letters are spaced evenly, words are closer together, and text sits in the middle of its row.
-          - **Sizes.** Menus, buttons, lists and settings are a little smaller and closer together. Text to read, such as descriptions, stays the size it was. To make all text larger, open Settings and choose a text size.
-          - **Numbers.** Versions, sizes, dates and unit IDs are set in the same letters as the text around them, so they no longer look spread out.
-
-          ### Fixed in 1.4.1
-          - **Device pictures.** A device whose panel is drawn, such as the System Host, now shows its own panel. 1.4.0 showed the same plain outline for every device.
+          ### Fixed in 1.4.2
+          - **Modules on Windows.** Windows does not pass on the product name of a USB serial device. Earlier versions could not tell which product it was, and left the device out. LZX Connect now asks the device itself. If a device does not answer at first, LZX Connect asks up to three times.
 
           ### Requires Videomancer firmware
           Program library installs need **Videomancer 1.0.1** or later. We recommend **1.0.4**: from 1.0.3 a large card no longer stops the unit starting with "Req Timeout 0x0000001E". The running program's version, signature and source on the device page need a firmware newer than 1.0.4; until then the page shows the program's name.
 
           ### Known gaps
+          - The fix in this version is covered by automatic tests. It has not been tried with a real module yet.
           - Tested on Windows with a stand-in Videomancer and System Host. Nothing that writes to a device has been tested on macOS or Linux.
           - Reading a whole card over the Videomancer's USB connection is slow (over 25 minutes for a card with about 100 programs). In USB Storage mode it takes under two minutes.
           - The online catalogue of signed programs and firmware is not switched on in this release. Programs from LZX are checked against their published checksum, not a signature.
